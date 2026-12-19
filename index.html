@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prancheta Celeste · Escale o Cruzeiro e simule o Brasileirão 2027</title>
+<meta name="claude:search" content="Portal de notícias de torcedor com jogo de escalação do Cruzeiro para o Brasileirão 2027. Você monta o time numa prancheta tática, escolhe esquema e postura e simula as 38 rodadas, com partida ao vivo, classificação, calendário e matérias geradas a cada jogo. Visual de jornal esportivo em azul royal, estilo jogo de técnico de futebol.">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Jogo de escalação do Cruzeiro: monte o time na prancheta tática, defina a estratégia e simule as 38 rodadas do Brasileirão 2027 contra os 19 adversários.">
+<meta name="theme-color" content="#0B1635">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Prancheta">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&family=Big+Shoulders+Display:wght@600;800;900&family=JetBrains+Mono:wght@500;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=42">
+</head>
+<body>
+<script>document.body.dataset.area = localStorage.getItem('prancheta-celeste-area') || (localStorage.getItem('prancheta-celeste-2027-v2') ? 'jogo' : 'noticias');</script>
+<a class="skip" href="#escalacao">Pular para a escalação</a>
+
+<div class="topbar">
+  <div class="wrap topbar__in">
+    <span id="today"></span>
+    <span id="edition"></span>
+    <span class="topbar__note">Projeto de torcedor · sem vínculo oficial com o Cruzeiro E.C.</span>
+  </div>
+</div>
+
+<header class="mast">
+  <div class="wrap mast__in">
+    <a class="brand" href="#" aria-label="Prancheta Celeste, página inicial">
+      <svg class="brand__stars" viewBox="0 0 40 44" aria-hidden="true">
+        <g fill="currentColor">
+          <path d="M20 1l1.9 4.6 5 .4-3.8 3.2 1.2 4.8L20 11.4 15.7 14l1.2-4.8L13.1 6l5-.4z"/>
+          <path d="M33 14l1.4 3.4 3.6.3-2.8 2.3.9 3.5L33 21.6l-3.1 1.9.9-3.5-2.8-2.3 3.6-.3z"/>
+          <path d="M8 17l1.4 3.4 3.6.3-2.8 2.3.9 3.5L8 24.6l-3.1 1.9.9-3.5L3 20.7l3.6-.3z"/>
+          <path d="M20 30l1.9 4.6 5 .4-3.8 3.2 1.2 4.8L20 40.4 15.7 43l1.2-4.8L13.1 35l5-.4z"/>
+          <circle cx="25" cy="25" r="1.6"/>
+        </g>
+      </svg>
+      <span class="brand__word">Prancheta<em>Celeste</em></span>
+    </a>
+    <nav class="areas" aria-label="Áreas do site">
+      <button data-area="noticias">Notícias</button>
+      <button data-area="jogo">Jogo</button>
+      <button data-area="ajuda">Como jogar</button>
+      <button data-area="novidades">Novidades</button>
+    </nav>
+    <span class="mast__pos" id="mastPos" data-in="jogo"></span>
+  </div>
+  <div class="subnav" data-in="jogo">
+    <div class="wrap subnav__in">
+      <nav aria-label="Seções do jogo">
+        <a href="#escalacao">Escalação</a>
+        <a href="#jogo">Próximo jogo</a>
+        <a href="#gestao">Gestão</a>
+        <a href="#treino">Treino</a>
+        <a href="#online">Online</a>
+        <a href="#carreira">Carreira</a>
+        <a href="#tecnicos">Técnicos</a>
+        <a href="#mercado">Mercado</a>
+        <a href="#financas">Finanças</a>
+        <a href="#copas">Copas</a>
+        <a href="#libertadores">Libertadores</a>
+        <a href="#tabela">Classificação</a>
+        <a href="#noticias">Notícias da campanha</a>
+        <a href="#calendario">Calendário</a>
+        <a href="#elenco">Elenco</a>
+        <a href="#estatisticas">Estatísticas</a>
+      </nav>
+      <div class="subnav__tools">
+        <button class="btn btn--ghost subnav__reset" data-act="saves">Saves</button>
+        <button class="btn btn--ghost subnav__reset" data-act="reset-all">Reiniciar jogo</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="ticker" id="ticker" aria-label="Resultados da rodada" data-in="jogo"></div>
+
+<main>
+  <section class="capa wrap" id="capa" data-in="jogo" aria-label="Resumo da campanha"></section>
+
+  <section class="lead wrap" id="escalacao" data-in="jogo" aria-labelledby="leadTitle">
+    <header class="lead__head">
+      <p class="eyebrow">Jogo · Brasileirão 2027</p>
+      <h1 id="leadTitle">Monte a Raposa e encare a temporada: Brasileirão e três copas.</h1>
+      <p class="lead__dek">Elenco atualizado até 14 de dezembro de 2026. Cada jogador tem uma função e seis atributos. Escolha o esquema e a postura, escale os onze e vá ao mercado. Cada resultado vira notícia, mexe na tabela e cansa o elenco.</p>
+      <p class="storage-note" id="storageNote" hidden>Este navegador não deixa a página salvar dados, então o progresso se perde ao fechar. Para salvar, abra o jogo pelo servidor local.</p>
+    </header>
+
+    <div class="board">
+      <div class="board__main">
+        <div class="controls" role="group" aria-label="Esquema e postura">
+          <div class="ctl">
+            <span class="ctl__lbl">Esquema</span>
+            <div class="seg">
+              <button class="formation-btn" data-f="4-3-3">4-3-3</button>
+              <button class="formation-btn" data-f="4-2-3-1">4-2-3-1</button>
+              <button class="formation-btn" data-f="4-4-2">4-4-2</button>
+              <button class="formation-btn" data-f="3-5-2">3-5-2</button>
+            </div>
+          </div>
+          <div class="ctl">
+            <span class="ctl__lbl">Estilo</span>
+            <div class="seg">
+              <button data-estilo="defensivo">Defensivo</button>
+              <button data-estilo="equilibrado">Equilibrado</button>
+              <button data-estilo="ofensivo">Ofensivo</button>
+            </div>
+          </div>
+          <div class="ctl">
+            <span class="ctl__lbl">Pressão</span>
+            <div class="seg">
+              <button data-pressao="baixa">Baixa</button>
+              <button data-pressao="media">Média</button>
+              <button data-pressao="alta">Alta</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pitch">
+          <svg class="pitch__lines" viewBox="0 0 68 100" preserveAspectRatio="none" aria-hidden="true">
+            <g fill="none" stroke="currentColor" stroke-width=".35">
+              <rect x="2" y="2" width="64" height="96"/>
+              <line x1="2" y1="50" x2="66" y2="50"/>
+              <circle cx="34" cy="50" r="9.15"/>
+              <rect x="13.84" y="2" width="40.32" height="16.5"/>
+              <rect x="24.84" y="2" width="18.32" height="5.5"/>
+              <path d="M26.7 18.5a9.15 9.15 0 0 0 14.6 0"/>
+              <rect x="13.84" y="81.5" width="40.32" height="16.5"/>
+              <rect x="24.84" y="92.5" width="18.32" height="5.5"/>
+              <path d="M26.7 81.5a9.15 9.15 0 0 1 14.6 0"/>
+              <rect x="30.34" y="0.4" width="7.32" height="1.6"/>
+              <rect x="30.34" y="98" width="7.32" height="1.6"/>
+            </g>
+            <g fill="currentColor"><circle cx="34" cy="50" r=".5"/><circle cx="34" cy="13" r=".45"/><circle cx="34" cy="87" r=".45"/></g>
+          </svg>
+          <span class="pitch__dir" aria-hidden="true">Ataque ↑</span>
+          <div class="pitch__slots" id="pitchSlots"></div>
+        </div>
+        <p class="hint" id="boardHint" aria-live="polite"></p>
+      </div>
+
+      <aside class="squad" aria-labelledby="squadTitle">
+        <div class="squad__head">
+          <h2 id="squadTitle">Elenco <small id="squadCount"></small></h2>
+          <div class="squad__tools">
+            <button class="btn btn--ghost" data-act="auto">Escalar o melhor time</button>
+            <button class="btn btn--ghost" data-act="clear">Limpar</button>
+          </div>
+        </div>
+        <div class="chips" role="group" aria-label="Filtrar por setor">
+          <button class="chip" data-filter="todos">Todos</button>
+          <button class="chip" data-filter="defesa">Defesa</button>
+          <button class="chip" data-filter="meio">Meio</button>
+          <button class="chip" data-filter="ataque">Ataque</button>
+        </div>
+        <div class="squad__cols" aria-hidden="true"><span></span><span>Pos</span><span>Jogador · função</span><span>Energia</span><span>Nota</span><span></span><span></span></div>
+        <ul class="squad__list" id="squadList"></ul>
+        <div class="strength" id="strength"></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="match wrap" id="jogo" data-in="jogo" aria-label="Próximo jogo">
+    <div class="match__card" id="nextMatch"></div>
+    <div class="match__actions" id="playActions">
+      <button class="btn btn--primary btn--xl" data-act="live">Jogar ao vivo</button>
+      <button class="btn" data-act="quick">Só o resultado</button>
+      <button class="btn" data-act="semana">Simular a semana</button>
+      <button class="btn" data-act="turno">Simular até o fim do turno</button>
+      <button class="btn" data-act="all">Simular a temporada inteira</button>
+      <label class="check"><input type="checkbox" id="rotate"> Poupar cansados nas simulações em sequência</label>
+      <div class="rules-line"><p id="rulesLine"></p><button class="btn btn--ghost" data-act="rules">Regras da partida</button><button class="btn btn--ghost" type="button" data-act="pieces">Bola parada</button></div>
+    </div>
+  </section>
+
+  <section class="mgr mk wrap" id="gestao" data-in="jogo" aria-labelledby="mgrH">
+    <header class="mk__head">
+      <div>
+        <h2 id="mgrH">Gestão do clube</h2>
+        <p class="mk__dek">Seja o dono da SAF ou o técnico. Depois das rodadas surgem decisões sobre mercado, dinheiro, vestiário e torcida, e cada escolha muda o que acontece em seguida.</p>
+      </div>
+      <span class="mgr__role" id="mgrRoleTag"></span>
+    </header>
+    <div id="mgrBody2"></div>
+  </section>
+
+  <section class="trn mk wrap" id="treino" data-in="jogo" aria-labelledby="trnH">
+    <header class="mk__head">
+      <div>
+        <p class="eyebrow">Centro de treinamento · Toca da Raposa II</p>
+        <h2 id="trnH">Treino</h2>
+        <p class="mk__dek">Dê um plano individual a até quatro jogadores: puxar um atributo para cima ou aprender uma posição nova. Jovens aprendem mais rápido, e a carga extra cansa.</p>
+      </div>
+    </header>
+    <div id="trnBody"></div>
+  </section>
+
+  <section class="onl mk wrap" id="online" data-in="jogo" aria-labelledby="onlH">
+    <header class="mk__head">
+      <div>
+        <p class="eyebrow">Partida jogável · com um amigo ou contra a máquina</p>
+        <h2 id="onlH">Online</h2>
+        <p class="mk__dek">Um cria a sala com o Cruzeiro e manda o código; o outro entra com o rival que quiser. Cada um controla o próprio time na hora: corre, toca e chuta com o teclado, o controle ou a tela do celular.</p>
+      </div>
+    </header>
+    <div id="onlBody"></div>
+  </section>
+
+  <section class="car mk wrap" id="carreira" data-in="jogo" aria-labelledby="carH">
+    <header class="mk__head">
+      <div>
+        <p class="eyebrow">Todo dia um motivo para voltar</p>
+        <h2 id="carH">Carreira</h2>
+        <p class="mk__dek">O desafio do dia muda à meia-noite e vale em qualquer jogo do Cruzeiro. A diretoria cobra metas no fim do ano, as histórias da temporada saem em capítulos nas notícias e os títulos ficam na sala de troféus.</p>
+      </div>
+    </header>
+    <div id="carBody"></div>
+  </section>
+
+  <section class="live mk wrap" id="aovivo" data-in="noticias" aria-labelledby="liveH">
+    <header class="mk__head">
+      <div>
+        <h2 id="liveH">Cruzeiro agora</h2>
+        <p class="live__status" id="liveStatus" role="status"></p>
+      </div>
+      <div class="live__tools">
+        <div class="seg" role="group" aria-label="Fonte">
+          <button data-livefilter="todas">Todas</button>
+          <button data-livefilter="ct">Central da Toca</button>
+          <button data-livefilter="zr">Zeiro</button>
+        </div>
+        <button class="btn btn--ghost" data-act="live-refresh">Atualizar</button>
+      </div>
+    </header>
+    <div class="live__grid" id="liveGrid"></div>
+    <p class="fine">Manchetes e fotos reais, buscadas pelo seu navegador nos sites <a href="https://www.centraldatoca.com.br" target="_blank" rel="noopener">Central da Toca</a> e <a href="https://zeiro.com.br" target="_blank" rel="noopener">Zeiro</a>. Toque em uma notícia para ler a matéria completa no site de origem. Elas não mudam a simulação.</p>
+  </section>
+
+  <section class="mk wrap" id="mercado" data-in="jogo" aria-labelledby="mkTitle">
+    <header class="mk__head">
+      <div>
+        <p class="eyebrow">Mercado da bola · temporada 2027</p>
+        <h2 id="mkTitle">Contratações, renovações e vendas</h2>
+        <p class="mk__dek">Qualquer jogador da Série A 2026 e dos promovidos pode ser contratado, pelo valor de mercado do Transfermarkt convertido a R$ 6 por euro e ajustado por contrato, idade e clube. Compras pagam 40% de entrada; o resto entra na dívida. Alvos e situações do noticiário estão nas outras abas.</p>
+      </div>
+      <dl class="mk__kpis">
+        <div><dt>Caixa para reforços</dt><dd id="mkBudget"></dd></div>
+        <div><dt>Elenco</dt><dd id="mkSquad"></dd></div>
+        <div><dt>Janela</dt><dd id="mkWindow" class="mk__win"></dd></div>
+      </dl>
+    </header>
+    <div class="mk__tabs" role="tablist" aria-label="Seções do mercado">
+      <button role="tab" data-mktab="todos">Todos os clubes</button>
+      <button role="tab" data-mktab="olheiros">Olheiros</button>
+      <button role="tab" data-mktab="radar">Radar ao vivo <b id="radarCount" class="count"></b></button>
+      <button role="tab" data-mktab="alvos">Alvos do noticiário</button>
+      <button role="tab" data-mktab="contratos">Contratos e base</button>
+      <button role="tab" data-mktab="academia">Categorias de base</button>
+      <button role="tab" data-mktab="emprestados">Emprestados</button>
+      <button role="tab" data-mktab="propostas">Propostas recebidas <b id="offerCount" class="count"></b></button>
+    </div>
+    <div class="mk__filters" id="mkFilters" hidden></div>
+    <div class="mk__list" id="mkList" role="tabpanel"></div>
+  </section>
+
+  <section class="fin wrap" id="financas" data-in="jogo" aria-labelledby="finTitle">
+    <header class="mk__head">
+      <div>
+        <p class="eyebrow">Finanças da SAF · balanço de 2025 e dados da CBF</p>
+        <h2 id="finTitle">Caixa, dívida e aportes</h2>
+        <p class="mk__dek">O Cruzeiro começa 2027 devendo R$ 1,28 bilhão. Cada rodada entra dinheiro de TV, patrocínio, sócios e bilheteria e sai a folha, os juros e as parcelas. Contratações, vendas, prêmios e aportes do acionista mexem no mesmo caixa.</p>
+      </div>
+      <dl class="mk__kpis fin__kpis" id="finKpis"></dl>
+    </header>
+    <div class="fin__grid">
+      <div class="fin__card"><h3>Composição da dívida</h3><div id="finDebt"></div></div>
+      <div class="fin__card fin__card--wide"><h3>Caixa da temporada</h3><div id="finChart"></div><div id="finRound"></div></div>
+      <div class="fin__card"><h3>Aporte do acionista</h3><div id="finAporte"></div></div>
+    </div>
+    <p class="fine" id="finSources"></p>
+  </section>
+
+  <section class="coaches mk wrap" id="tecnicos" data-in="jogo" aria-labelledby="coachH">
+    <header class="mk__head">
+      <div>
+        <p class="eyebrow">Comissão técnica · dados do Transfermarkt</p>
+        <h2 id="coachH">Técnicos</h2>
+        <p class="mk__dek">Quem está no comando muda a força do time. A nota de cada técnico vem dos jogos reais dele em 2025 e 2026: quanto os times renderam acima ou abaixo do que o valor do elenco previa.</p>
+      </div>
+    </header>
+    <div id="coachBody"></div>
+  </section>
+
+  <section class="cups mk wrap" id="copas" data-in="jogo" aria-labelledby="cupsH">
+    <header class="mk__head">
+      <div>
+        <p class="eyebrow">Temporada 2027 · cinco competições</p>
+        <h2 id="cupsH">Copas</h2>
+        <p class="mk__dek">Além das 38 rodadas do Brasileirão, o Cruzeiro abre o ano no Campeonato Mineiro e joga a Libertadores, a Copa do Brasil e, se cair em 3º no grupo continental, a Sul-Americana. Os jogos de copa são no meio de semana e você joga cada um deles: escala, assiste em lista, 2D ou 3D, e lida com o cansaço.</p>
+      </div>
+    </header>
+    <div class="cups__grid" id="cupsBody"></div>
+  </section>
+
+  <section class="lib wrap" id="libertadores" data-in="jogo" aria-labelledby="libTitle">
+    <header class="mk__head">
+      <div>
+        <p class="eyebrow">Copa Libertadores 2027 · potes de 14 de dezembro</p>
+        <h2 id="libTitle">Quem o Cruzeiro pode pegar</h2>
+        <p class="mk__dek">O Cruzeiro está no pote 2. As chances saem de milhares de sorteios e campeonatos simulados com as regras da Conmebol e o valor de mercado de cada elenco. Os jogos acontecem no meio de semana, entre as rodadas do Brasileirão.</p>
+      </div>
+      <div class="lib__side"><p class="lib__status" id="libStatus"></p><div id="libAct"></div></div>
+    </header>
+    <div id="libBody"></div>
+    <p class="fine" id="libSources"></p>
+  </section>
+
+  <div class="wrap cols" data-in="jogo">
+    <section class="col col--news" id="noticias" aria-labelledby="newsTitle">
+      <header class="sec-head"><h2 id="newsTitle">Notícias da campanha</h2><span>Cobertura do seu Cruzeiro, rodada a rodada</span></header>
+      <div id="newsLead"></div>
+      <div id="poll"></div>
+      <div class="news-grid" id="newsList"></div>
+    </section>
+
+    <section class="col col--table" id="tabela" aria-labelledby="tableTitle">
+      <header class="sec-head"><h2 id="tableTitle">Classificação</h2><span id="tableRound"></span></header>
+      <div class="table-scroll">
+        <table class="standings">
+          <thead><tr><th scope="col">#</th><th scope="col">Clube</th><th scope="col" title="Pontos">P</th><th scope="col" title="Jogos">J</th><th scope="col" title="Vitórias">V</th><th scope="col" title="Empates">E</th><th scope="col" title="Derrotas">D</th><th scope="col" title="Saldo de gols">SG</th><th scope="col">Últimos</th></tr></thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+      <p class="legend"><i class="lg-lib"></i> Libertadores* <i class="lg-sul"></i> Sul-Americana* <i class="lg-reb"></i> Rebaixamento</p>
+      <p class="fine">*Faixas de referência. O número final de vagas depende de Copa do Brasil e Libertadores.</p>
+      <div class="proj" id="proj" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <div class="wrap cols cols--b" data-in="jogo">
+    <section class="col" id="calendario" aria-labelledby="calTitle">
+      <header class="sec-head"><h2 id="calTitle">Calendário celeste</h2><span>Brasileirão e copas · datas estimadas</span></header>
+      <ol class="calendar" id="calendar"></ol>
+    </section>
+    <section class="col" id="elenco" aria-labelledby="statsTitle">
+      <header class="sec-head"><h2 id="statsTitle">Números da campanha</h2><span>Artilharia, notas e condição física</span></header>
+      <div class="campaign" id="campaign"></div>
+      <div class="table-scroll">
+        <table class="stats">
+          <thead><tr><th scope="col">Jogador</th><th scope="col">Pos</th><th scope="col">Função</th><th scope="col" title="Jogos">J</th><th scope="col" title="Gols">G</th><th scope="col" title="Assistências">A</th><th scope="col">Média</th><th scope="col">Energia</th></tr></thead>
+          <tbody id="statsBody"></tbody>
+        </table>
+      </div>
+      <button class="btn btn--ghost reset" data-act="reset-all">Reiniciar jogo</button>
+    </section>
+  </div>
+
+  <section class="lg wrap" id="estatisticas" data-in="jogo" aria-labelledby="lgTitle">
+    <header class="sec-head"><h2 id="lgTitle">Números do Brasileirão</h2><span>Artilharia, assistências, médias e seleção da rodada de todos os clubes</span></header>
+    <div class="lg__body" id="lgBody"></div>
+  </section>
+
+  <section class="nov wrap" id="novidades" data-in="novidades" aria-labelledby="novH">
+    <header class="mk__head">
+      <div>
+        <p class="eyebrow">O que mudou no jogo</p>
+        <h2 id="novH">Novidades</h2>
+        <p class="mk__dek">Tudo o que entrou no Prancheta Celeste, explicado em poucas palavras. O mais novo vem primeiro.</p>
+      </div>
+      <button class="btn btn--primary" data-area="jogo">Ir para o jogo</button>
+    </header>
+    <div id="novBody"></div>
+  </section>
+
+  <section class="guide wrap" id="comojogar" data-in="ajuda" aria-labelledby="guideH">
+    <header class="mk__head">
+      <div>
+        <h2 id="guideH">Como jogar</h2>
+        <p class="mk__dek">Você comanda o Cruzeiro no Brasileirão 2027, do dia 14 de dezembro de 2026 até a 38ª rodada. O jogo salva sozinho no seu navegador a cada passo.</p>
+      </div>
+      <button class="btn btn--primary" data-area="jogo">Começar a jogar</button>
+    </header>
+    <ol class="steps">
+      <li><h3>Escolha o esquema e escale os onze</h3><p>Em <b>Escalação</b>, escolha o esquema, o estilo e a pressão. Toque num jogador da lista e depois numa posição do campo; no computador também dá para arrastar. Cada atleta tem uma função, como meia armador ou ponta driblador, e rende mais na posição de origem.</p><a href="#escalacao">Ir para a escalação</a></li>
+      <li><h3>Jogue o próximo compromisso</h3><p>Em <b>Próximo jogo</b> aparece o próximo compromisso, seja do Brasileirão, seja de uma copa, com a chance de vitória, empate e derrota, os placares mais prováveis e a explicação da conta. Use <b>Jogar ao vivo</b> para acompanhar a partida. Na transmissão dá para alternar entre lance a lance, campo 2D e transmissão 3D, mudar a câmera, acelerar e ligar ou desligar o som. <b>Só o resultado</b>, <b>Simular a semana</b> (a rodada e o jogo de copa do meio de semana) e as simulações maiores são mais rápidos. Se alguém do onze estiver lesionado ou suspenso, o jogo mostra quem sai e quem entra e oferece <b>Trocar e jogar</b>, sem precisar voltar à escalação; no celular, um aviso fixo no rodapé faz a troca com um toque.</p><a href="#jogo">Ir para o próximo jogo</a></li>
+      <li><h3>Cobre o escanteio em 3 toques</h3><p>No jogo ao vivo, cada escanteio perigoso do Cruzeiro é seu. Toque 1: escolha quem cabeceia, olhando a marcação (livre, individual ou dupla). Toque 2: pare a força do cruzamento na faixa verde; quanto melhor o passe do batedor, mais larga ela fica. Toque 3: mire no gol e salte quando o anel fechar. Quase não há sorte: no fim, a tela mostra por que deu certo ou errado.</p></li>
+      <li><h3>Cuide do cansaço e das lesões</h3><p>Quem joga perde energia e recupera conforme os dias de descanso: com jogo no meio de semana, recupera menos. O histórico real de lesões de cada atleta (jogos perdidos nas duas últimas temporadas, pelo Transfermarkt) aumenta ou diminui o risco. Jogador cansado rende menos e se machuca mais, principalmente com pressão alta. Marque <b>Poupar cansados</b> para o time rodar sozinho nas simulações em sequência. O risco de lesão de cada um aparece na ficha.</p><a href="#elenco">Ver a condição do elenco</a></li>
+      <li><h3>Contrate e venda</h3><p>No <b>Mercado</b> estão os 796 jogadores da Série A, com valores do Transfermarkt. Há duas janelas: até 3 de março e de 20 de julho a 11 de setembro. Com a janela fechada, dá para fechar um <b>pré-acordo</b>: você paga a entrada na hora e o jogador chega quando a janela abrir. Jogador livre e da base pode ser contratado a qualquer momento. A ficha de cada um traz a carreira do Transfermarkt: clubes, valor de mercado ao longo dos anos e números por temporada. Na compra, 40% são pagos à vista e o resto vira dívida. Faça a proposta com o controle deslizante: quanto mais perto do pedido, maior a chance de aceitarem.</p><a href="#mercado">Ir para o mercado</a></li>
+      <li><h3>Feche as contas</h3><p>Em <b>Finanças</b> você vê caixa, receitas, folha e dívida, rodada a rodada. O dono pode fazer aportes de capital ou empréstimos do acionista, que entram depois da próxima rodada.</p><a href="#financas">Ir para as finanças</a></li>
+      <li><h3>Assuma um cargo</h3><p>Em <b>Gestão</b>, escolha ser o dono da SAF ou o técnico. Depois das rodadas aparecem decisões sobre propostas, patrocínio, dívida, vestiário e torcida. Cada escolha mexe no moral do time, no humor da torcida e na confiança da diretoria. O dono também escolhe o nível do departamento médico e da análise de mercado; o técnico escolhe a carga e o foco do treino. O técnico pode ser demitido se a confiança zerar.</p><a href="#gestao">Ir para a gestão</a></li>
+      <li><h3>Jogue com um amigo</h3><p>Em <b>Online</b>, crie uma sala e mande o código ao seu amigo, por WhatsApp por exemplo. Ele cola o código no jogo dele e devolve um código de resposta, que você cola para conectar. Quem cria a sala é o Cruzeiro; quem entra escolhe o rival. A partida é jogada na hora: <b>setas</b> correm, <b>S</b> passa, <b>W</b> enfia, <b>A</b> lança, <b>D</b> chuta (segure para dar força), <b>Shift</b> arranca e <b>Q</b> troca de jogador na defesa. Sem a bola, S dá o bote e D o carrinho. Os atributos de cada jogador contam em cada lance. Para treinar, jogue contra a máquina na mesma aba. O amistoso não conta na temporada.</p></li>
+      <li><h3>Fale com o time no intervalo</h3><p>No intervalo, a transmissão para no <b>Vestiário</b>: você vê os números do primeiro tempo e os alertas e escolhe a conversa. Cobrar mexe com o brio, mas pode deixar o time nervoso; elogiar ajuda a segurar um resultado; pedir calma é o mais seguro. O efeito depende do clima do vestiário. Depois do apito final, os gols ficam em <b>Melhores momentos</b>, com replay no campo.</p></li>
+      <li><h3>Treine e observe</h3><p>Em <b>Treino</b>, até quatro jogadores ganham um plano próprio: subir um atributo ou aprender uma posição vizinha. Jovens aprendem mais rápido, e cada jogo com treino extra custa 2 pontos de energia. Em <b>Mercado › Olheiros</b>, mande observar uma região e um perfil: o relatório revela o potencial real dos jovens, que sem olheiro é só uma estimativa.</p></li>
+      <li><h3>Volte todo dia</h3><p>Em <b>Carreira</b> há um desafio novo a cada dia, que vale em qualquer jogo do Cruzeiro. Cumprir em dias seguidos forma uma sequência. A diretoria define metas para a temporada e cobra na virada do ano. Sequências de vitórias, crises, jejuns e clássicos viram histórias em capítulos nas notícias, e títulos e conquistas ficam na sala de troféus.</p><a href="#carreira">Ir para a carreira</a></li>
+      <li><h3>Troque o técnico</h3><p>Em <b>Técnicos</b> estão os treinadores da Série A e da Série B, empregados e livres, com a nota calculada pelos jogos reais de 2025 e 2026: quanto os times deles renderam acima ou abaixo do que o valor do elenco previa. Contratar custa a rescisão do atual e, se o novo estiver empregado, a multa. O regulamento permite uma troca por temporada.</p><a href="#tecnicos">Ir para os técnicos</a></li>
+      <li><h3>Dispute as copas</h3><p>São quatro competições: Brasileirão, Libertadores, Copa do Brasil (da terceira fase à final, em ida e volta) e Sul-Americana, que só entra se o Cruzeiro terminar em 3º no grupo da Libertadores, como na regra da Conmebol. Os jogos de copa são no meio de semana e você joga cada um deles. Mata-mata empatado no agregado vai para os pênaltis. Em <b>Copas</b> estão a chave, o caminho do Cruzeiro e a premiação.</p><a href="#copas">Ir para as copas</a></li>
+      <li><h3>Entenda as probabilidades</h3><p>As chances vêm de um modelo de Poisson com a correção de Dixon-Coles, ajustado nos 380 jogos da Série A e nos 384 da Série B de 2026 (placares pela ESPN e xG de cada partida pelo SofaScore) e no valor de elenco do Transfermarkt. A força de cada time se atualiza a cada resultado de 2027. Na <b>Classificação</b>, 2.000 temporadas simuladas mostram a chance de título, de G6 e de rebaixamento.</p><a href="#tabela">Ir para a classificação</a></li>
+      <li><h3>Leia as notícias</h3><p>A área <b>Notícias</b> traz as manchetes reais do Central da Toca e do Zeiro, atualizadas a cada 5 minutos. As notícias da sua campanha ficam dentro do Jogo.</p><button class="linkbtn" data-area="noticias">Ir para as notícias</button></li>
+    </ol>
+    <div class="guide__reset">
+      <div><h3>Quer começar do zero?</h3><p>O botão <b>Reiniciar jogo</b> apaga a campanha inteira (escalação, resultados, contratações, finanças, Libertadores e decisões da gestão) e volta tudo para 14 de dezembro de 2026. As notícias reais continuam.</p></div>
+      <button class="btn" data-act="reset-all">Reiniciar jogo</button>
+    </div>
+  </section>
+
+  <section class="ctx wrap" id="contexto" data-in="noticias" aria-labelledby="ctxH">
+    <header class="sec-head"><h2 id="ctxH">O Cruzeiro para 2027</h2><span>O cenário em 14 de dezembro de 2026</span></header>
+    <div class="ctx__grid" id="ctxGrid"></div>
+  </section>
+
+  <aside class="cta wrap" data-in="noticias" aria-label="Jogo">
+    <div class="cta__in">
+      <div><p class="cta__kicker">Prancheta Celeste · temporada 2027</p><h2>Monte a Raposa e jogue o Brasileirão</h2><p>Escale o time, vá ao mercado, cuide das finanças e decida como dono ou técnico.</p></div>
+      <div class="cta__acts"><button class="btn btn--primary btn--xl" data-area="jogo">Ir para o jogo</button><button class="btn" data-area="ajuda">Como jogar</button></div>
+    </div>
+  </aside>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <p class="foot__brand">Prancheta<em>Celeste</em></p>
+    <p>Jogo de torcedor, sem vínculo com o Cruzeiro Esporte Clube, a CBF ou os clubes citados. Participantes da Série A 2027 conforme o fim do Brasileirão 2026. Elenco conforme o noticiário do Central da Toca até 14/12/2026; fotos e escudos carregados do Central da Toca e da ESPN, para uso pessoal. Valores de mercado do Transfermarkt; finanças do balanço da SAF de 2025 e da agência da CBF; potes da Libertadores conforme O Tempo (14/12/2026). Carreira, temporadas, valor de mercado e dados de técnicos: Transfermarkt (dezembro de 2026). Jogos de 2026 usados no modelo de probabilidades: ESPN (placares) e SofaScore (xG de cada partida e notas dos jogadores). Notas, atributos, preços, salários, projeções financeiras, tabela de jogos, chaves das copas e resultados são simulações do jogo. O progresso fica salvo neste navegador.</p>
+  </div>
+</footer>
+
+<dialog class="mc" id="matchCenter" aria-labelledby="mcKicker">
+  <div class="mc__in">
+    <div class="mc__celeb" id="mcCeleb" hidden></div>
+    <p class="mc__kicker" id="mcKicker"></p>
+    <div class="mc__board" id="mcBoard">
+      <div class="mc__team" id="mcHome"></div>
+      <div class="mc__center">
+        <div class="mc__score" id="mcScore" aria-live="polite">0 : 0</div>
+        <div class="mc__clock" id="mcClock">0'</div>
+      </div>
+      <div class="mc__team" id="mcAway"></div>
+      <div class="mc__progress"><span id="mcProgress"></span></div>
+    </div>
+    <div class="mc__controls" id="mcControls">
+      <div class="mcc__grp mcc__grp--view">
+        <span class="mcc__lbl" id="mccView">Ver</span>
+        <div class="mcc__seg" role="group" aria-labelledby="mccView">
+          <button type="button" data-view="lista">Lance a lance</button>
+          <button type="button" data-view="2d">Campo 2D</button>
+          <button type="button" data-view="3d" aria-label="Transmissão 3D">TV 3D</button>
+        </div>
+      </div>
+      <div class="mcc__grp mcc__grp--pace">
+        <span class="mcc__lbl" id="mccPace">Ritmo</span>
+        <div class="mcc__seg" role="group" aria-labelledby="mccPace">
+          <button type="button" data-speed="normal">Normal</button>
+          <button type="button" data-speed="fast">Rápido</button>
+        </div>
+        <button type="button" class="mcc__btn" data-speed="skip">Ir para o fim</button>
+      </div>
+      <div class="mcc__grp mcc__grp--end">
+        <button type="button" class="mcc__btn mcc__btn--strong" data-act="tactics" id="mcTactics">Mexer no time</button>
+        <button type="button" class="mcc__btn mcc__sound" data-act="sound" id="mcSound" aria-pressed="true">Som</button>
+        <button type="button" class="mcc__btn mcc__volbtn" data-act="vol" id="mcVolBtn" aria-expanded="false" aria-controls="mcVol" aria-label="Volumes">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16M12 4v16M19 4v16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".45"/><rect x="2.5" y="12" width="5" height="3.2" rx="1.2" fill="currentColor"/><rect x="9.5" y="6.5" width="5" height="3.2" rx="1.2" fill="currentColor"/><rect x="16.5" y="14.5" width="5" height="3.2" rx="1.2" fill="currentColor"/></svg>
+        </button>
+        <div class="mcc__vol" id="mcVol" role="group" aria-label="Volumes da transmissão" hidden></div>
+      </div>
+    </div>
+    <div class="mc__pitch" id="mcPitchWrap" hidden>
+      <div class="mc__cams seg" id="mcCams" role="group" aria-label="Câmera" hidden><button data-cam="tv" aria-pressed="true">Câmera de TV</button><button data-cam="perto" aria-pressed="false">Câmera perto</button><button data-cam="alta" aria-pressed="false">Câmera alta</button></div>
+      <canvas id="mcPitch" aria-label="Transmissão da partida com os jogadores dos dois times"></canvas>
+      <p class="mc__cap" id="mcCap" aria-hidden="true"></p>
+    </div>
+    <div class="mc__body">
+      <ol class="mc__feed" id="mcFeed" aria-label="Lance a lance"></ol>
+      <div class="mc__after" id="mcAfter" hidden>
+        <div class="mc__high" id="mcHigh" hidden></div>
+        <div class="mc__stats" id="mcStats"></div>
+        <div class="mc__craque" id="mcCraque" hidden></div>
+        <p class="eyebrow">Notas da Prancheta</p>
+        <ol class="mc__ratings" id="mcRatings"></ol>
+        <details class="mc__opp" id="mcOppWrap" hidden><summary>Notas do <span id="mcOppName"></span></summary><ol class="mc__ratings" id="mcRatingsO"></ol></details>
+      </div>
+    </div>
+    <div class="mc__foot">
+      <button class="btn btn--ghost" id="mcCard" data-card="live" hidden>Card do resultado</button>
+      <button class="btn btn--ghost" id="mcPress" data-press="open" hidden>Ir para a coletiva</button>
+      <button class="btn btn--primary" data-act="close-live">Voltar ao portal</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="dlg" id="fichaDlg" aria-labelledby="fichaTitle">
+  <div class="dlg__in">
+    <button class="dlg__x" data-close="fichaDlg" aria-label="Fechar">×</button>
+    <div id="fichaBody"></div>
+    <div class="dlg__acts" id="fichaActs"></div>
+  </div>
+</dialog>
+
+<dialog class="dlg" id="dealDlg" aria-labelledby="dealTitle">
+  <div class="dlg__in">
+    <button class="dlg__x" data-close="dealDlg" aria-label="Fechar">×</button>
+    <p class="eyebrow">Negociação</p>
+    <div id="dealBody"></div>
+    <div class="dlg__acts" id="dealActs"></div>
+  </div>
+</dialog>
+
+<dialog class="dlg dlg--event" id="mgrDlg" aria-labelledby="mgrTitle">
+  <div class="dlg__in">
+    <p class="mgr__must">Antes do próximo jogo, uma decisão</p>
+    <div id="mgrBody"></div>
+    <div class="dlg__acts"><button class="btn btn--ghost" data-close="mgrDlg">Decidir depois</button></div>
+  </div>
+</dialog>
+
+<dialog class="dlg dlg--rules" id="rulesDlg" aria-labelledby="rulesTitle">
+  <div class="dlg__in">
+    <button class="dlg__x" data-close="rulesDlg" aria-label="Fechar">×</button>
+    <p class="eyebrow">Antes do apito</p>
+    <h2 id="rulesTitle">Regras da partida</h2>
+    <p class="rules__dek">Valem para todos os jogos até você mudar. O placar provável do próximo jogo já leva o nível em conta.</p>
+    <div id="rulesBody"></div>
+    <div class="dlg__acts"><button class="btn btn--primary" data-close="rulesDlg">Pronto</button></div>
+  </div>
+</dialog>
+
+<dialog class="dlg dlg--sm" id="fixDlg" aria-labelledby="fixTitle">
+  <div class="dlg__in">
+    <h2 id="fixTitle">Antes de jogar, ajuste a escalação</h2>
+    <div id="fixBody"></div>
+    <div class="dlg__acts">
+      <button class="btn btn--primary" data-act="fix-play" data-autofocus>Trocar e jogar</button>
+      <button class="btn" data-act="fix-see">Trocar e ver o time</button>
+      <button class="btn btn--ghost" data-close="fixDlg">Cancelar</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="dlg dlg--sm" id="confirmDlg" aria-labelledby="confirmTitle">
+  <div class="dlg__in">
+    <h2 id="confirmTitle"></h2>
+    <p id="confirmText"></p>
+    <div class="dlg__acts">
+      <button class="btn btn--primary" id="confirmOk"></button>
+      <button class="btn btn--ghost" data-close="confirmDlg">Cancelar</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="teste.js?v=4"></script>
+<script src="store.js?v=1"></script>
+<script src="data.js?v=9"></script>
+<script src="model2026.js?v=9"></script>
+<script src="tmhist.js?v=9"></script>
+<script src="coachdb.js?v=9"></script>
+<script src="sofascore.js?v=9"></script>
+<script src="cards.js?v=9"></script>
+<script src="db.js?v=9"></script>
+<script src="dbB.js?v=1"></script>
+<script src="world.js?v=10"></script>
+<script src="dev.js?v=2"></script>
+<script src="engine.js?v=15"></script>
+<script src="sound.js?v=16"></script>
+<script src="match2d.js?v=18"></script>
+<script src="penalty.js?v=12"></script>
+<script src="comps.js?v=10"></script>
+<script src="mineiro.js?v=1"></script>
+<script src="history.js?v=9"></script>
+<script src="coaches.js?v=9"></script>
+<script src="article.js?v=5"></script>
+<script src="poll.js?v=1"></script>
+<script src="archive.js?v=1"></script>
+<script src="card.js?v=3"></script>
+<script src="capa.js?v=1"></script>
+<script src="pwa.js?v=1"></script>
+<script src="newgame.js?v=1"></script>
+<script src="financas2.js?v=1"></script>
+<script src="app.js?v=34"></script>
+<script src="club.js?v=11"></script>
+<script src="season.js?v=3"></script>
+<script src="youth.js?v=2"></script>
+<script src="pieces.js?v=2"></script>
+<script src="saves.js?v=2"></script>
+<script src="league.js?v=6"></script>
+<script src="press.js?v=2"></script>
+<script src="market2.js?v=3"></script>
+<script src="news-snapshot.js?v=9"></script>
+<script src="news.js?v=9"></script>
+<script src="manager.js?v=9"></script>
+<script src="radar.js?v=9"></script>
+<script src="treino.js?v=1"></script>
+<script src="vestiario.js?v=1"></script>
+<script src="online.js?v=5"></script>
+<script src="arena.js?v=2"></script>
+<script src="novidades.js?v=3"></script>
+<script src="carreira.js?v=1"></script>
+<script src="libworker.js?v=1"></script>
+</body>
+</html>

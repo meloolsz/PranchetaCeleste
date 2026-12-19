@@ -1,0 +1,9 @@
+Sons do Prancheta Celeste
+
+torcida.mp3  toca em loop do início ao fim de cada partida ao vivo (em casa forte; fora, mais distante).
+hino.mp3     toca um trecho quando o Cruzeiro faz gol e você escolhe "Comemorar" (9 s) ou "Pular comemoração" (4 s).
+gol1.mp3 ... gol8.mp3 (opcional) narrações suas, tocadas a cada gol do Cruzeiro.
+
+Para trocar um som, substitua o arquivo mantendo o nome e recarregue a página.
+Funciona com o jogo rodando pelo servidor local (http://localhost:5173).
+O arquivo único dist/index.html não leva os áudios.

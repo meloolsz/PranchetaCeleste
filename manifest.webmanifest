@@ -1,0 +1,15 @@
+{
+  "name": "Prancheta Celeste",
+  "short_name": "Prancheta",
+  "description": "Escale o Cruzeiro e simule a temporada 2027, com portal de notícias da campanha.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0E1F57",
+  "theme_color": "#0B1635",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

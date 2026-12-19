@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "skipLibCheck": true,
+    "strict": false,
+    "types": []
+  },
+  "include": ["*.js", "tipos/*.d.ts"],
+  "exclude": ["sw.js", "node_modules", "dist", "testes"]
+}
